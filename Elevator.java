@@ -12,9 +12,9 @@ public class Elevator{
 	}
 	
 	public boolean goTo(int n){
-		if(Floor<topFloor && Floor!=n && Floor>=1){
+		if(n<topFloor && Floor!=n && Floor>=1){
+			travelled+=Math.abs(n-Floor);
 			Floor=n;
-			travelled+=Math.abs(topFloor-Floor);
 			return true;
 		}
 		return false;
