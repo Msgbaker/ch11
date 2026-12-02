@@ -16,6 +16,10 @@ public class Duration{
 		round();
 	}
 	
+	public String toString(){
+		return String.format("%d:%02d:%02d",hours,minutes,seconds);
+	}
+	
 	public int getHours(){
 		return hours;
 	}
@@ -31,6 +35,10 @@ public class Duration{
 	public int getTotalSeconds(){
 		return seconds+minutes*60+hours*3600;
 	}
+		
+	public boolean equals(Duration other){
+		return (other.getTotalSeconds()==getTotalSeconds());
+	}
 	
 	public void round(){
 		hours=hours+minutes/60+seconds/3600;
@@ -38,10 +46,15 @@ public class Duration{
 		seconds=seconds%60;
 	}
 	
+	public void increment(int secs){
+		this.seconds+=secs;
+		round();
+	}
+	
 	public Duration add(Duration other){
-		int hours=other.hours+this.hours;
-		int minutes=other.minutes+this.minutes;
-		int seconds=other.seconds+this.seconds;
-		return new Duration(hours,minutes,seconds);
+		int hour=other.hours+hours;
+		int minute=other.minutes+minutes;
+		int second=other.seconds+seconds;
+		return new Duration(hour,minute,second);
 	}
 }
