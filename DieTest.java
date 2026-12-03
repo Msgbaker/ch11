@@ -1,12 +1,12 @@
-public static class DieTest{
+public class DieTest{
 	public static void main(String[] arg){
 		double numOfSev=0;
 		for(int i=0;i<1001;i++){
-			Die 1=new Die();
-			Die 2=new Die();
-			if(1.getValue+2.getValue==7)numOfSev++;
+			Die d1=new Die();
+			Die d2=new Die();
+			if(d1.getValue()+d2.getValue()==7)numOfSev++;
 		}
-		System.out.println(numOfSev/1001/0);
+		System.out.printf("%.2f",numOfSev/1001*100);
 	}
 
 }
